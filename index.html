@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Audit | DMV Environmental</title>
+    <style>
+        :root {
+            --primary: #1a365d; /* Navy */
+            --danger: #c53030;  /* Professional Red */
+            --warning: #dd6b20; /* Professional Orange */
+            --info: #2b6cb0;    /* Professional Blue */
+            --success: #2f855a; /* Forest Green */
+            --border: #e2e8f0;
+            --bg-body: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: #2d3748;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.5;
+        }
+
+        .dashboard {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* Top Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 { margin: 0; font-size: 24px; letter-spacing: -0.5px; }
+        header p { margin: 5px 0 0; opacity: 0.8; font-size: 14px; }
+
+        /* KPI Grid */
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .kpi-box {
+            background: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .kpi-value {
+            display: block;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #718096;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styling */
+        .section { padding: 40px; }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        /* Icons (Inline SVGs) */
+        .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .icon-red { color: var(--danger); }
+        .icon-orange { color: var(--warning); }
+        .icon-blue { color: var(--info); }
+
+        /* Audit Table */
+        .audit-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+
+        .audit-table th {
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #a0aec0;
+            padding: 10px 15px;
+            background: #f7fafc;
+        }
+
+        .audit-table td {
+            padding: 20px 15px;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: top;
+        }
+
+        .issue-main { font-weight: 600; color: var(--primary); display: block; margin-bottom: 4px; }
+        .issue-sub { font-size: 14px; color: #4a5568; max-width: 500px; }
+
+        /* Tags */
+        .badge {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .badge-high { background: #fff5f5; color: #c53030; }
+        .badge-med { background: #fffaf0; color: #dd6b20; }
+        .badge-low { background: #ebf8ff; color: #2b6cb0; }
+
+        .recommendation {
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 40px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .recommendation h3 { margin-top: 0; font-size: 16px; color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <header>
+        <div>
+            <h1>Website Compliance & Performance Audit</h1>
+            <p>Assessment Date: February 2026 | Prepared by Consultant</p>
+        </div>
+        <div style="text-align: right">
+            <span class="badge" style="background: rgba(255,255,255,0.2); color: white;">Status: Needs Improvement</span>
+        </div>
+    </header>
+
+    <div class="kpi-container">
+        <div class="kpi-box">
+            <span class="kpi-value" style="color: var(--danger);">3.2/10</span>
+            <span class="kpi-label">Technical Health</span>
+        </div>
+        <div class="kpi-box">
+            <span class="kpi-value" style="color: var(--danger);">3.0/10</span>
+            <span class="kpi-label">Brand Credibility</span>
+        </div>
+        <div class="kpi-box">
+            <span class="kpi-value" style="color: var(--warning);">4.1/10</span>
+            <span class="kpi-label">SEO Presence</span>
+        </div>
+        <div class="kpi-box">
+            <span class="kpi-value" style="color: var(--info);">5.0/10</span>
+            <span class="kpi-label">UX / Design</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            <svg class="icon icon-red" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            Critical Integrity Issues
+        </div>
+        <table class="audit-table">
+            <thead>
+                <tr>
+                    <th>Audit Finding</th>
+                    <th>Risk Impact</th>
+                    <th>Required Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="issue-main">XML/SVG Code Leak in Footer</span>
+                        <div class="issue-sub">Visible coding artifacts in the footer phone number link.</div>
+                    </td>
+                    <td><span class="badge badge-high">High Impact</span></td>
+                    <td class="issue-sub">Technical cleanup of Wix footer code.</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="issue-main">Contact Data Discrepancy</span>
+                        <div class="issue-sub">Multiple phone numbers across different pages.</div>
+                    </td>
+                    <td><span class="badge badge-high">High Impact</span></td>
+                    <td class="issue-sub">Standardize a single contact point.</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="issue-main">Copywriting Errors</span>
+                        <div class="issue-sub">"Builiding", "is should be", "too" vs "to".</div>
+                    </td>
+                    <td><span class="badge badge-high">High Impact</span></td>
+                    <td class="issue-sub">Professional proofreading across all pages.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">
+            <svg class="icon icon-orange" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            Credibility & Conversion
+        </div>
+        <table class="audit-table">
+            <thead>
+                <tr>
+                    <th>Audit Finding</th>
+                    <th>Risk Impact</th>
+                    <th>Required Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="issue-main">Irrelevant Client Testimonials</span>
+                        <div class="issue-sub">Reviews referencing "drinks served" suggest copied content.</div>
+                    </td>
+                    <td><span class="badge badge-med">Medium Impact</span></td>
+                    <td class="issue-sub">Replace with verified industry case studies.</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="issue-main">Verification Gap</span>
+                        <div class="issue-sub">No license numbers or certification logos displayed.</div>
+                    </td>
+                    <td><span class="badge badge-med">Medium Impact</span></td>
+                    <td class="issue-sub">Display AHERA/EPA/NIOSH credentials.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">
+            <svg class="icon icon-blue" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            Search & Growth Opportunities
+        </div>
+        <table class="audit-table">
+            <thead>
+                <tr>
+                    <th>Audit Finding</th>
+                    <th>Risk Impact</th>
+                    <th>Required Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="issue-main">Missing Service Specialization</span>
+                        <div class="issue-sub">No dedicated Radon page despite it being a lead service.</div>
+                    </td>
+                    <td><span class="badge badge-low">Low-Med Impact</span></td>
+                    <td class="issue-sub">Develop high-intent landing pages.</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="issue-main">Non-Descriptive Image Metadata</span>
+                        <div class="issue-sub">Raw filenames (e.g., 101_0559.jpg) hinder SEO.</div>
+                    </td>
+                    <td><span class="badge badge-low">Low Impact</span></td>
+                    <td class="issue-sub">Implement descriptive ALT tags.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="recommendation">
+        <h3>Strategic Next Steps</h3>
+        <p style="font-size: 14px; margin-bottom: 0;">
+            The current site provides a basic presence but fails to convert high-value leads due to technical errors and a lack of trust signals. <strong>Phase 1</strong> should focus on "Sanitize & Repair" (fixing code and typos), followed by <strong>Phase 2</strong> "Authority Building" (displaying licenses and real work portfolio).
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
